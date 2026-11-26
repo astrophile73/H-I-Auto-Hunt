@@ -1,0 +1,96 @@
+{
+  "tag": "w3_pointing_snr",
+  "utc": "20261126T151702Z",
+  "config": {
+    "seed": 1,
+    "epochs": 10,
+    "lr": 0.0001,
+    "batch_size": 64,
+    "device": "cuda",
+    "prep": "snr",
+    "split": "pointing",
+    "target_far": 0.01,
+    "focal_alpha": 0.25,
+    "focal_gamma": 2.0
+  },
+  "versions": {
+    "python": "3.14.7",
+    "torch": "2.14.1+cu126",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6"
+  },
+  "split_counts": {
+    "train_pointings": 273,
+    "val_pointings": 58,
+    "test_pointings": 59,
+    "train_clean_neg": 10511,
+    "val_pos": 493,
+    "val_clean_neg": 2179
+  },
+  "metrics": {
+    "target_far_per_spec_on_val": 0.01,
+    "mhz_per_spectrum": 4.676059482934741,
+    "n_test_pos": 444,
+    "n_test_cleanneg": 2347,
+    "n_test_hardneg": 69,
+    "detectors": {
+      "cnn": {
+        "val_threshold": 0.6164261102676392,
+        "test_recall_at_thr": 0.7995495495495496,
+        "test_FAR_per_spectrum": 0.004260758414997869,
+        "test_FAR_per_MHz": 0.0009111856747219511,
+        "test_artefact_rejection_at_thr": 0.8115942028985508,
+        "test_PRAUC_pos_vs_fieldnoise": 0.9692813698087117,
+        "test_PRAUC_pos_vs_artefacts": 0.9785507698709707,
+        "completeness_vs_snr": {
+          "2": 0.19812526629740093,
+          "3": 0.7524499360886238,
+          "4": 0.9782701320835109,
+          "5": 1.0,
+          "6": 1.0,
+          "8": 1.0,
+          "10": 1.0,
+          "12": 1.0
+        }
+      },
+      "mf": {
+        "val_threshold": 5.712391261835261,
+        "test_recall_at_thr": 0.6621621621621622,
+        "test_FAR_per_spectrum": 0.0017043033659991478,
+        "test_FAR_per_MHz": 0.0003644742698887804,
+        "test_artefact_rejection_at_thr": 0.9565217391304348,
+        "test_PRAUC_pos_vs_fieldnoise": 0.979709109674855,
+        "test_PRAUC_pos_vs_artefacts": 0.9826795988462478,
+        "completeness_vs_snr": {
+          "2": 0.04388581167447806,
+          "3": 0.5364294844482318,
+          "4": 0.9765658287175117,
+          "5": 0.9995739241585002,
+          "6": 1.0,
+          "8": 1.0,
+          "10": 1.0,
+          "12": 1.0
+        }
+      },
+      "nsigma": {
+        "val_threshold": 5.538896560668945,
+        "test_recall_at_thr": 0.5968468468468469,
+        "test_FAR_per_spectrum": 0.0025564550489987218,
+        "test_FAR_per_MHz": 0.0005467114048331706,
+        "test_artefact_rejection_at_thr": 1.0,
+        "test_PRAUC_pos_vs_fieldnoise": 0.9631932967157119,
+        "test_PRAUC_pos_vs_artefacts": 0.9915138998416392,
+        "completeness_vs_snr": {
+          "2": 0.0034086067319982955,
+          "3": 0.014912654452492544,
+          "4": 0.11291009799744355,
+          "5": 0.46910950149126546,
+          "6": 0.8964635705155518,
+          "8": 0.9995739241585002,
+          "10": 1.0,
+          "12": 1.0
+        }
+      }
+    }
+  }
+}

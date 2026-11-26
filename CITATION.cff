@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: >-
+  If you use this work, please cite the Zenodo version you used (its DOI is
+  listed in CHANGELOG.md), and cite the MALS data release: Gupta, N., et al.
+  2025, A&A, 698, A120.
+title: >-
+  H-I-Auto-Hunt: an injection-trained 1D CNN for Galactic H I 21-cm
+  absorption in MeerKAT MALS DR3
+type: software
+authors:
+  - given-names: Raj
+    family-names: Kondekar
+repository-code: "https://github.com/astrophile73/H-I-Auto-Hunt"
+license: MIT
+keywords:
+  - radio astronomy
+  - H I 21-cm absorption
+  - MeerKAT
+  - MALS
+  - convolutional neural network
+  - matched filter
+# Added at each release (see docs/RELEASING.md): version, date-released, doi

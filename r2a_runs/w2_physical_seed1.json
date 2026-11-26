@@ -1,0 +1,133 @@
+{
+  "tag": "w2_physical",
+  "utc": "20261126T152520Z",
+  "config": {
+    "seed": 1,
+    "epochs": 10,
+    "lr": 0.0001,
+    "batch_size": 64,
+    "device": "cuda",
+    "prep": "snr",
+    "split": "pointing",
+    "inject": "physical",
+    "target_far": 0.01,
+    "focal_alpha": 0.25,
+    "focal_gamma": 2.0
+  },
+  "versions": {
+    "python": "3.14.7",
+    "torch": "2.14.1+cu126",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6"
+  },
+  "split_counts": {
+    "train_pointings": 273,
+    "val_pointings": 58,
+    "test_pointings": 59,
+    "train_clean_neg": 10511,
+    "val_pos": 493,
+    "val_clean_neg": 2179
+  },
+  "metrics": {
+    "target_far_per_spec_on_val": 0.01,
+    "mhz_per_spectrum": 4.676059482934741,
+    "n_test_pos": 444,
+    "n_test_cleanneg": 2347,
+    "n_test_hardneg": 69,
+    "detectors": {
+      "cnn": {
+        "val_threshold": -0.5708103775978088,
+        "test_recall_at_thr": 0.7274774774774775,
+        "test_FAR_per_spectrum": 0.0034086067319982955,
+        "test_FAR_per_MHz": 0.0007289485397775609,
+        "test_artefact_rejection_at_thr": 0.6231884057971014,
+        "test_PRAUC_pos_vs_fieldnoise": 0.9251427895661346,
+        "test_PRAUC_pos_vs_artefacts": 0.966009505575525,
+        "completeness_vs_snr": {
+          "narrow": {
+            "2": 0.04729441840647635,
+            "3": 0.28376651043885814,
+            "4": 0.6425223689816787,
+            "5": 0.8512995313165743,
+            "6": 0.9377929271410311,
+            "8": 0.9944610140605028,
+            "10": 1.0,
+            "12": 1.0
+          },
+          "broad": {
+            "2": 0.6825734980826587,
+            "3": 0.9850873455475074,
+            "4": 1.0,
+            "5": 1.0,
+            "6": 1.0,
+            "8": 1.0,
+            "10": 1.0,
+            "12": 1.0
+          }
+        }
+      },
+      "mf": {
+        "val_threshold": 5.712391261835261,
+        "test_recall_at_thr": 0.6621621621621622,
+        "test_FAR_per_spectrum": 0.0017043033659991478,
+        "test_FAR_per_MHz": 0.0003644742698887804,
+        "test_artefact_rejection_at_thr": 0.9565217391304348,
+        "test_PRAUC_pos_vs_fieldnoise": 0.979709109674855,
+        "test_PRAUC_pos_vs_artefacts": 0.9826795988462478,
+        "completeness_vs_snr": {
+          "narrow": {
+            "2": 0.0034086067319982955,
+            "3": 0.04260758414997869,
+            "4": 0.2901576480613549,
+            "5": 0.7000426075841499,
+            "6": 0.9296974861525351,
+            "8": 0.9978696207925011,
+            "10": 1.0,
+            "12": 1.0
+          },
+          "broad": {
+            "2": 0.4371538133787814,
+            "3": 0.945888368129527,
+            "4": 1.0,
+            "5": 1.0,
+            "6": 1.0,
+            "8": 1.0,
+            "10": 1.0,
+            "12": 1.0
+          }
+        }
+      },
+      "nsigma": {
+        "val_threshold": 5.538896560668945,
+        "test_recall_at_thr": 0.5968468468468469,
+        "test_FAR_per_spectrum": 0.0025564550489987218,
+        "test_FAR_per_MHz": 0.0005467114048331706,
+        "test_artefact_rejection_at_thr": 1.0,
+        "test_PRAUC_pos_vs_fieldnoise": 0.9631932967157119,
+        "test_PRAUC_pos_vs_artefacts": 0.9915138998416392,
+        "completeness_vs_snr": {
+          "narrow": {
+            "2": 0.0034086067319982955,
+            "3": 0.010225820195994887,
+            "4": 0.07626757562846187,
+            "5": 0.35023434171282486,
+            "6": 0.7209203238176395,
+            "8": 0.9948870899020026,
+            "10": 1.0,
+            "12": 1.0
+          },
+          "broad": {
+            "2": 0.0038346825734980826,
+            "3": 0.031529612270984234,
+            "4": 0.22411589262888795,
+            "5": 0.7209203238176395,
+            "6": 0.9765658287175117,
+            "8": 1.0,
+            "10": 1.0,
+            "12": 1.0
+          }
+        }
+      }
+    }
+  }
+}

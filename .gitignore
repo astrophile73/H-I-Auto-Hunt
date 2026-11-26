@@ -1,17 +1,22 @@
-# MALS DR3 spectra: not redistributed; regenerate with data_extraction.py + data_unzipping.py
+# Data: MALS DR3 spectra and catalogues are not redistributed.
+# Rebuild them with r2_fetch_spectra.py (see docs/DATA_PROVENANCE.md).
+mals_dr3_spectra/
+MALS_GALHICAT_REL01.csv
+catalogue_malsdr3v1_all.csv
+catalogue_malsdr1v3_all.csv
+mals_lspw10_spectra_urls.csv
+
+# Local leftovers of the v0.1 prototype (kept on disk, not tracked)
 mals_spectra_downloads_lspw_10/
 mals_spectra_extracted_lspw_10/
 mals_spectra_downloads_high_z/
 mals_spectra_extracted_high_z/
+empirical_baselines_1024.npy
 *.tgz
 *.tar.gz
 
-# Derived spectral arrays (rebuilt by main.ipynb, Step 3)
-empirical_baselines_1024.npy
-
-# MALS source catalogues (download from the MALS portal; too large for git)
-catalogue_malsdr3v1_all.csv
-catalogue_malsdr1v3_all.csv
+# Release archives built for Zenodo uploads
+H-I-Auto-Hunt-v*.zip
 
 # Editor / environment
 .qodo/

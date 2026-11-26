@@ -1,0 +1,92 @@
+{
+  "tag": "w1_snr",
+  "utc": "20261126T150236Z",
+  "config": {
+    "seed": 42,
+    "epochs": 10,
+    "lr": 0.0001,
+    "batch_size": 64,
+    "device": "cuda",
+    "prep": "snr",
+    "focal_alpha": 0.25,
+    "focal_gamma": 2.0
+  },
+  "versions": {
+    "python": "3.14.7",
+    "torch": "2.14.1+cu126",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6"
+  },
+  "data": {
+    "n_baselines": 14994,
+    "n_channels": 180
+  },
+  "qc": {
+    "baseline_snr_median": 0.0012871060753241181,
+    "baseline_snr_std": 0.9863059520721436,
+    "baseline_mask_frac_mean": 0.0,
+    "baseline_min_channel_median": -2.683903455734253,
+    "TP_min_channel_median": -6.728784084320068
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.08188901907774283,
+      "val_acc": 0.9359786595531844
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.01245613970689753,
+      "val_acc": 0.940646882294098
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.01050550952811349,
+      "val_acc": 0.9476492164054685
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.009378369788619433,
+      "val_acc": 0.9516505501833945
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.008566243787038517,
+      "val_acc": 0.9556518839613204
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.007911323640307293,
+      "val_acc": 0.9596532177392464
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.00739884265683631,
+      "val_acc": 0.9579859953317773
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.007030027101752646,
+      "val_acc": 0.9599866622207403
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.006602224080818408,
+      "val_acc": 0.9626542180726909
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.006209302512790136,
+      "val_acc": 0.952650883627876
+    }
+  ],
+  "metrics": {
+    "n_tp": 3016,
+    "n_hn": 511,
+    "recall_at_logit0": 0.8637267904509284,
+    "artefact_rejection_at_logit0": 0.5596868884540117,
+    "pr_auc_tp_vs_hn": 0.9728451287976774,
+    "leaky_threshold_at_prec0.95": 0.47986727952957153,
+    "leaky_tpr_at_prec0.95": 0.7708885941644562
+  }
+}

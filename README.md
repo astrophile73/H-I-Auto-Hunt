@@ -2,7 +2,7 @@
 
 An injection-trained 1D convolutional network for detecting Galactic H I 21-cm absorption in MeerKAT MALS DR3 spectra, evaluated without train–test leakage against two classical detectors: a matched filter and a single-channel N-sigma cut.
 
-> **Status: pre-release.** The citable versions of this work are deposited on Zenodo. This repository is the live backup of that deposit. The Zenodo DOI will be added here when v1.0.0 is deposited. [CHANGELOG.md](CHANGELOG.md) lists every version and its significance.
+> **Version 1.0.0 is archived on Zenodo: [doi:10.5281/zenodo.24833622](https://doi.org/10.5281/zenodo.24833622).** The citable versions of this work are deposited on Zenodo, and this repository is the live backup of that deposit. [CHANGELOG.md](CHANGELOG.md) lists every version, its DOI and its significance.
 
 ## Result
 

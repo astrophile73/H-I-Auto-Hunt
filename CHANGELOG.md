@@ -6,9 +6,11 @@ Every citable version of this work is a version of the Zenodo deposit. This repo
 - **Minor:** new analysis or outputs are added; previously reported numbers are unchanged.
 - **Patch:** documentation or code fixes that change no output.
 
-Concept DOI (always resolves to the latest version): *to be added when v1.0.0 is deposited.*
+Concept DOI (always resolves to the latest version): *shown on the Zenodo record once v1.0.0 is published; to be added here.*
 
-## [Unreleased]: reproducible pipeline with leakage-free evaluation (planned v1.0.0, deposited at note submission)
+## [1.0.0]: 2026-12-04, reproducible pipeline with leakage-free evaluation
+
+Zenodo version DOI: [10.5281/zenodo.24833622](https://doi.org/10.5281/zenodo.24833622)
 
 Significance: **Major.** It replaces the v0.1 prototype and all of its results.
 

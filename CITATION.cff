@@ -4,12 +4,17 @@ message: >-
   listed in CHANGELOG.md), and cite the MALS data release: Gupta, N., et al.
   2025, A&A, 698, A120.
 title: >-
-  H-I-Auto-Hunt: an injection-trained 1D CNN for Galactic H I 21-cm
+  H-I-Auto-Hunt: an injection-trained 1D CNN for Galactic H I 21 cm
   absorption in MeerKAT MALS DR3
 type: software
 authors:
   - given-names: Raj
     family-names: Kondekar
+    orcid: "https://orcid.org/0009-0008-8798-2540"
+    affiliation: Independent Researcher
+version: 1.0.0
+date-released: 2026-12-04
+doi: 10.5281/zenodo.24833622
 repository-code: "https://github.com/astrophile73/H-I-Auto-Hunt"
 license: MIT
 keywords:
@@ -19,4 +24,3 @@ keywords:
   - MALS
   - convolutional neural network
   - matched filter
-# Added at each release (see docs/RELEASING.md): version, date-released, doi

@@ -119,3 +119,5 @@ What is in `r2a_runs/`:
 Please cite the Zenodo version you used (see [CITATION.cff](CITATION.cff) and the changelog). Please also cite the MALS data: Gupta, N., et al. 2025, *A&A*, 698, A120 (arXiv:2504.00097), and acknowledge the MeerKAT telescope, operated by the South African Radio Astronomy Observatory (SARAO).
 
 The code is released under the [MIT License](LICENSE). The MALS data products remain subject to the MALS data-release terms.
+
+Laslty, I have used Claude code locally as my coding assistance in developing and making progress so far.

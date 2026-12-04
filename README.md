@@ -125,8 +125,20 @@ What is in `r2a_runs/`:
 
 ## Citation and credit
 
-Please cite the Zenodo version you used (see [CITATION.cff](CITATION.cff) and the changelog). Please also cite the MALS data: Gupta, N., et al. 2025, *A&A*, 698, A120 (arXiv:2504.00097), and acknowledge the MeerKAT telescope, operated by the South African Radio Astronomy Observatory (SARAO).
+## Citation and credit
+
+If you use this work, please cite the archived version on Zenodo:
+
+> Kondekar, R. (2026). *H-I-Auto-Hunt: an injection-trained 1D CNN for Galactic H I 21 cm absorption in MeerKAT MALS DR3* (Version 1.0.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24833622
+
+GitHub's "Cite this repository" button gives the same reference from [CITATION.cff](CITATION.cff). Later versions get their own DOIs, listed in the [changelog](CHANGELOG.md).
+
+Please also cite the MALS data: Gupta, N., et al. 2025, *A&A*, 698, A120 ([doi:10.1051/0004-6361/202452407](https://doi.org/10.1051/0004-6361/202452407)), and acknowledge the MeerKAT telescope, operated by the South African Radio Astronomy Observatory (SARAO).
+
+## Licence
 
 The code is released under the [MIT License](LICENSE). The MALS data products remain subject to the MALS data-release terms.
 
-Lastly, I have used Claude code locally as my coding assistance in developing and making progress so far.
+## Use of AI assistance
+
+Claude Code (Anthropic) was used as a coding and writing assistant during this work. I reviewed all code, results and text.

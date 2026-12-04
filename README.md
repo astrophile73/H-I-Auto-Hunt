@@ -26,6 +26,10 @@ Completeness of injected lines, by the line's peak per-channel S/N:
 
 **Reading.** The CNN improves completeness for weak, narrow lines, the scale of the cold neutral medium. At a fixed false-alarm rate it recovers more of the real confirmed absorbers. The matched filter does as well or better on broad and bright lines, ranks absorbers slightly better overall, and is much better at rejecting the artefacts that human inspectors flagged.
 
+![Completeness of injected lines against their peak S/N, for narrow and broad lines: CNN, matched filter and N-sigma cut](figures/fig_completeness.png)
+
+*Completeness of synthetic lines injected into held-out noise spectra. Lines are the mean over three pointing splits, bands their full range. The plotted values are in [figures/fig_completeness.csv](figures/fig_completeness.csv).*
+
 A 1D Grad-CAM on the highest-scoring real test absorber peaks within one channel (5.5 km/s) of the absorption dip ([figure](r2a_runs/gradcam_w2_physical_seed42.png)).
 
 ## Scope
@@ -66,6 +70,9 @@ python r2_fetch_spectra.py                               # all pointings: a few 
 python r2a_pipeline.py --seed 42 --split pointing --inject physical --gradcam
 python r2a_pipeline.py --seed 1  --split pointing --inject physical
 python r2a_pipeline.py --seed 7  --split pointing --inject physical
+
+# Completeness figure (reads only the stored run records; no data or GPU needed)
+python make_figures.py
 ```
 
 - If the data live elsewhere, pass `--data-dir PATH`.
@@ -80,6 +87,8 @@ r2_fetch_spectra.py        Stage 1: fetch, label and consolidate the MALS DR3 LS
 r2_build_spectra_urls.py   optional: table of pointing / source / position / spectrum URL
 r2a_pipeline.py            Stage 2: training, evaluation, baselines, completeness, Grad-CAM
 r2a_runs/                  run records (JSON), model weights, Grad-CAM figure
+make_figures.py            the completeness figure, rebuilt from the run records
+figures/                   the completeness figure (PDF, PNG) and its plotted values (CSV)
 docs/REPORT.md             full report
 docs/DATA_PROVENANCE.md    data sources, counts, checksums
 docs/RELEASING.md          how versions are deposited on Zenodo
@@ -120,4 +129,4 @@ Please cite the Zenodo version you used (see [CITATION.cff](CITATION.cff) and th
 
 The code is released under the [MIT License](LICENSE). The MALS data products remain subject to the MALS data-release terms.
 
-Laslty, I have used Claude code locally as my coding assistance in developing and making progress so far.
+Lastly, I have used Claude code locally as my coding assistance in developing and making progress so far.

@@ -125,8 +125,6 @@ What is in `r2a_runs/`:
 
 ## Citation and credit
 
-## Citation and credit
-
 If you use this work, please cite the archived version on Zenodo:
 
 > Kondekar, R. (2026). *H-I-Auto-Hunt: an injection-trained 1D CNN for Galactic H I 21 cm absorption in MeerKAT MALS DR3* (Version 1.0.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24833622

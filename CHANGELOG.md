@@ -29,7 +29,7 @@ Significance: **Major.** It replaces the v0.1 prototype and all of its results.
 - **Explainability.** 1D Grad-CAM on a real absorber in the test set.
 
 ### Added
-- `make_figures.py`: the completeness figure (completeness of injected lines against peak S/N, narrow and broad lines, CNN vs matched filter vs N-sigma), rebuilt from the run records alone. The plotted values are written to `figures/fig_completeness.csv`.
+- `make_figures.py`: the completeness figure (the fraction of injected lines recovered against their peak S/N, for narrow and broad lines, comparing the CNN, the matched filter and the N-sigma cut), rebuilt from the run records alone. The plotted values are written to `figures/fig_completeness.csv`.
 
 ### Removed
 - The "blind discovery", Ω_HI and "zero false-alarm rate" claims.

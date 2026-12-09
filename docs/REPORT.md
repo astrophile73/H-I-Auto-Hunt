@@ -8,12 +8,13 @@ We train a dilated 1D convolutional network to detect H I 21-cm absorption in 18
 
 The model is evaluated on MALS pointings it never saw. The detection threshold is set on separate validation pointings, and the false-alarm rate is measured on held-out field spectra. The CNN is compared with a matched-filter bank and a single-channel N-sigma detector on identical inputs. All results are averaged over three pointing splits, at a threshold that flags 1% of validation noise spectra.
 
-- The CNN recovers **70 ± 2%** of GALHICAT-confirmed absorbers. The matched filter recovers 63 ± 2% and the N-sigma cut 57 ± 2%, at a false-alarm rate of about 0.001 per MHz.
-- For weak, narrow lines (FWHM < 15 km/s) the CNN is clearly more complete: 0.23 vs 0.04 at peak S/N 3, and 0.60 vs 0.25 at peak S/N 4.
+- The CNN recovers **70 ± 2%** of GALHICAT-confirmed absorbers. The matched filter recovers 63 ± 2% and the N-sigma cut 57 ± 2%, at a false-alarm rate of about 0.001 per MHz. A paired McNemar test against the matched filter gives p ≤ 2×10⁻⁴ in each split.
+- In injected-line tests at the same threshold, the CNN is more complete for weak, narrow lines (FWHM < 15 km/s): 0.23 vs 0.04 at peak S/N 3, and 0.60 vs 0.25 at peak S/N 4.
+- Validity checks (Section 5.5) trace that gap to the matched filter's threshold, which is raised by dips near zero velocity in spectra catalogued as line-free. Some of these dips are uncatalogued Galactic absorption. With |v| < 20 km/s excluded, the matched filter is at least as complete as the CNN.
 - The matched filter ranks absorbers slightly better overall (PR-AUC 0.969 vs 0.936).
 - The matched filter rejects visually rejected candidates (artefacts) far better: 0.96 vs 0.74.
 
-The CNN's advantage is therefore specific to weak lines at cold-neutral-medium scales. It is not a general improvement on classical detection.
+The CNN's advantage is therefore robustness to contamination of the reference spectra near zero velocity, not greater sensitivity to weak lines. It is not a general improvement on classical detection.
 
 ## 1. Introduction
 
@@ -153,16 +154,46 @@ Each step is kept runnable in `r2a_pipeline.py`. The first two rows were scored 
 
 The simplified-injection step overstated the CNN's advantage. It measured completeness with a single line width placed near the band centre, and its training set included sub-channel spikes. The physical, width-resolved test replaces it.
 
+### 5.5 Validity checks
+
+Two scripts, `validity_checks.py` and `vzero_checks.py`, re-examine the comparison with the released models (no retraining). Both reproduce the released CNN completeness exactly (maximum difference 0.0000) before reporting anything else. Results are in `validity_checks.json` and `vzero_checks.json`.
+
+**Significance.** On the same test absorbers, a paired McNemar test of CNN against matched filter gives p = 6.5×10⁻⁵, 2×10⁻⁴ and 4×10⁻⁷ in the three splits. The CNN alone detects 44–58 absorbers that the matched filter misses; the reverse is 14–15. Against the N-sigma cut, p ≤ 1.2×10⁻⁹.
+
+**What sets the classical thresholds.**
+- The matched filter's 1% threshold is 5.71–6.05σ, against about 4σ for Gaussian noise over 180 channels.
+- Every validation spectrum above that threshold (22–23 per split) has its deepest dip within 50 km/s of zero velocity, and none lies at the band edges. Excluding edge channels changes nothing.
+- Renormalising each spectrum by its median absolute deviation makes both classical detectors much worse, so the released baselines are the stronger versions.
+
+**What the dips are.**
+- The dips cluster by pointing, so each pointing can be tested. Across all of a pointing's line-free spectra, real absorption should deepen with the background source's continuum flux, while an additive imaging residual should not.
+- Four of the eight pointings involved show that correlation (Spearman ρ = 0.43–0.71, p ≤ 0.03): J045541.91+185010.9, J162432.91−064949.9, J051240.99+151723.8 and J173225.03+005941.4. The last is not significant after correcting for eight tests.
+- The other four show none (|ρ| ≤ 0.16): J174425.47−514443.1, J032153.11+122114.0, J030841.90+072043.4 and J183339.98−210339.9.
+- The CNN flags 32–43% of these spectra.
+
+**The comparison without them.** Channels below 20 km/s in absolute velocity are excluded and every threshold is reset. The matched filter's threshold falls to 3.75–3.85σ. For lines injected more than 30 km/s from zero velocity, using widths from the training pointings only, it is then at least as complete as the CNN:
+
+| Completeness (range over three splits) | Narrow, S/N 3 | Narrow, S/N 4 | Broad, S/N 2 |
+|---|---|---|---|
+| CNN | 0.49–0.51 | 0.80–0.84 | 0.84–0.87 |
+| Matched filter | **0.53–0.58** | **0.88–0.90** | **0.91–0.93** |
+
+Caveats on this comparison:
+- It uses injected lines only, because most catalogued absorbers lie inside the excluded window.
+- The CNN was not retrained on masked spectra, although its own completeness rose under masking.
+- Lines are injected after masking, so broad-line wings can fall on the zeroed channels. Narrow lines are unaffected.
+
 ## 6. Discussion
 
-1. **The CNN's advantage is concentrated in weak, narrow lines.**
-   - At peak S/N 3–4 it recovers narrow lines that the matched filter misses. This is the hardest regime, and the physically interesting one for cold gas.
-   - For broad lines the two detectors are equivalent above S/N 3.
-2. **At a fixed false-alarm rate the CNN recovers more real absorbers.** That is the operationally relevant figure for a survey pipeline.
+1. **The CNN's advantage is robustness, not sensitivity.**
+   - Its higher completeness at a 1% false-alarm threshold comes from the reference spectra. Dips near zero velocity in spectra catalogued as line-free raise the classical thresholds, and they affect the CNN less.
+   - Away from zero velocity the matched filter is at least as complete (Section 5.5).
+   - Some of those dips are real absorption. Part of the matched filter's lower recall therefore reflects incomplete labels rather than a weaker detector.
+2. **At a fixed false-alarm rate on the real data, the CNN recovers more catalogued absorbers, and significantly so.** For a survey pipeline that sets its threshold on contaminated reference spectra, this is the operationally relevant figure.
 3. **The matched filter remains a strong baseline.**
    - Its threshold-free ranking is slightly better.
-   - It rejects artefacts much better. The CNN's added sensitivity costs it specificity against features that inspectors rejected.
-   - Artefact-aware training is the natural next step.
+   - It rejects artefacts much better. The CNN's lower threshold costs it specificity against features that inspectors rejected.
+   - Better labels for the reference spectra, artefact-aware training, and a combination of the two detectors are the natural next steps.
 
 ## 7. Limitations
 
@@ -173,7 +204,8 @@ The simplified-injection step overstated the CNN's advantage. It measured comple
 - **Grad-CAM breadth.** Grad-CAM is shown for one absorber.
 - **Per-spectrum classifier.** The rate per MHz is the per-spectrum rate divided by bandwidth.
 - **Resolution.** 5.5 km/s channels under-resolve the narrowest cold-gas lines.
-- **Possible faint absorption in negatives.** Some `n_comp == 0` spectra may contain absorption too faint to fit.
+- **Labels of the negatives.** Dips near zero velocity in `n_comp == 0` spectra are partly uncatalogued absorption and partly imaging residuals (Section 5.5). Some measured false alarms are therefore real absorption.
+- **Masked comparison.** It uses injected lines only, and the CNN was not retrained on masked spectra.
 - **Missing sightlines.** 326 GALHICAT sightlines are not served by the API.
 
 ## 8. Relation to the v0.1 prototype
@@ -188,7 +220,7 @@ An earlier prototype is preserved at git tag `v0.1-legacy`. It is superseded bec
 
 ## 9. Conclusion
 
-An injection-trained 1D CNN improves completeness for weak, narrow 21-cm absorption compared with a matched filter, and recovers more real absorbers at a fixed false-alarm rate. The matched filter is as good or better on bright and broad lines and on rejecting artefacts. The pipeline is reproducible, evaluated on held-out pointings, and benchmarked against the classical detectors it would replace.
+At a false-alarm threshold set on real reference spectra, an injection-trained 1D CNN recovers significantly more catalogued Galactic 21-cm absorbers than a matched filter. The validity checks show why. Dips near zero velocity in spectra catalogued as line-free, partly uncatalogued absorption, raise the classical thresholds, and they affect the CNN less. Away from zero velocity the matched filter is at least as complete, ranks absorbers slightly better and rejects artefacts far better. The pipeline is reproducible, evaluated on held-out pointings, and benchmarked against the classical detectors it would replace.
 
 ## Reproduce
 
@@ -198,4 +230,6 @@ See the README. The reported runs are:
 python r2a_pipeline.py --seed 42 --split pointing --inject physical --gradcam
 python r2a_pipeline.py --seed 1  --split pointing --inject physical
 python r2a_pipeline.py --seed 7  --split pointing --inject physical
+python validity_checks.py            # Section 5.5: significance, threshold diagnostics
+python vzero_checks.py --window 20   # Section 5.5: zero-velocity dips, masked comparison
 ```

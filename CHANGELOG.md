@@ -8,6 +8,24 @@ Every citable version of this work is a version of the Zenodo deposit. This repo
 
 Concept DOI (always resolves to the latest version): [10.5281/zenodo.24833621](https://doi.org/10.5281/zenodo.24833621)
 
+## [2.0.0]: 2026-12-09, validity checks; corrected interpretation
+
+Zenodo version DOI: [10.5281/zenodo.25010021](https://doi.org/10.5281/zenodo.25010021)
+
+Significance: **Major.** Every reported number is unchanged, but one claim changes. Version 1.0.0 said the CNN improves completeness for weak, narrow lines. That gap comes from the classical detectors' thresholds, which are raised by dips near zero velocity in the reference spectra. Away from zero velocity, the matched filter is at least as complete.
+
+### Added
+- `validity_checks.py`, with results in `validity_checks.json`:
+  - a paired McNemar test of CNN against the classical detectors on real absorbers (CNN vs matched filter p ≤ 2×10⁻⁴ in each split) and Wilson intervals;
+  - the location of the validation outliers that set each threshold (all within 50 km/s of zero velocity, none at the band edges);
+  - variants of the classical detectors with edge exclusion and with robust normalisation.
+- `vzero_checks.py`, with results in `vzero_checks.json`:
+  - a per-pointing test of dip depth against continuum flux (four of eight pointings consistent with uncatalogued absorption, four with imaging residuals);
+  - the comparison with |v| < 20 km/s excluded (matched filter at least as complete as the CNN).
+
+### Changed
+- README ("Reading", new "Validity checks" section, limitations) and `docs/REPORT.md` (abstract, new section 5.5, discussion, limitations, conclusion): the CNN's advantage is now described as robustness to contamination of the reference spectra near zero velocity, not greater sensitivity to weak lines.
+
 ## [1.0.0]: 2026-12-04, reproducible pipeline with leakage-free evaluation
 
 Zenodo version DOI: [10.5281/zenodo.24833622](https://doi.org/10.5281/zenodo.24833622)

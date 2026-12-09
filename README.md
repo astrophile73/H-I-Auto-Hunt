@@ -2,7 +2,7 @@
 
 An injection-trained 1D convolutional network for detecting Galactic H I 21-cm absorption in MeerKAT MALS DR3 spectra, evaluated without train–test leakage against two classical detectors: a matched filter and a single-channel N-sigma cut.
 
-> **Version 1.0.0 is archived on Zenodo: [doi:10.5281/zenodo.24833622](https://doi.org/10.5281/zenodo.24833622).** The citable versions of this work are deposited on Zenodo, and this repository is the live backup of that deposit. [CHANGELOG.md](CHANGELOG.md) lists every version, its DOI and its significance.
+> **Version 2.0.0 is archived on Zenodo: [doi:10.5281/zenodo.25010021](https://doi.org/10.5281/zenodo.25010021).** The citable versions of this work are deposited on Zenodo, and this repository is the live backup of that deposit. [CHANGELOG.md](CHANGELOG.md) lists every version, its DOI and its significance.
 
 ## Result
 
@@ -24,13 +24,43 @@ Completeness of injected lines, by the line's peak per-channel S/N:
 | Broad lines (FWHM > 30 km/s): CNN | 0.96 | 1.00 | 1.00 | 1.00 |
 | Broad lines: matched filter | 0.93 | 1.00 | 1.00 | 1.00 |
 
-**Reading.** The CNN improves completeness for weak, narrow lines, the scale of the cold neutral medium. At a fixed false-alarm rate it recovers more of the real confirmed absorbers. The matched filter does as well or better on broad and bright lines, ranks absorbers slightly better overall, and is much better at rejecting the artefacts that human inspectors flagged.
+**Reading.** At a fixed false-alarm rate the CNN recovers more of the real confirmed absorbers, and the difference is significant (paired McNemar test, p ≤ 2×10⁻⁴ in each split). The completeness gap in the second table does not mean the CNN is more sensitive to weak lines, though. The classical detectors' thresholds are raised by dips near zero velocity in the reference noise spectra, and once that velocity window is excluded the matched filter is at least as complete as the CNN (see [Validity checks](#validity-checks)). The matched filter also ranks absorbers slightly better overall and is much better at rejecting the artefacts that human inspectors flagged.
 
 ![Completeness of injected lines against their peak S/N, for narrow and broad lines: CNN, matched filter and N-sigma cut](figures/fig_completeness.png)
 
 *Completeness of synthetic lines injected into held-out noise spectra. Lines are the mean over three pointing splits, bands their full range. The plotted values are in [figures/fig_completeness.csv](figures/fig_completeness.csv).*
 
 A 1D Grad-CAM on the highest-scoring real test absorber peaks within one channel (5.5 km/s) of the absorption dip ([figure](r2a_runs/gradcam_w2_physical_seed42.png)).
+
+## Validity checks
+
+Two scripts test the comparison above. Both use the released models without retraining, and both first confirm that they reproduce the released CNN completeness exactly.
+
+**`validity_checks.py`: significance and threshold diagnostics.**
+- On the same real absorbers, a paired McNemar test of CNN against matched filter gives p = 6.5×10⁻⁵, 2×10⁻⁴ and 4×10⁻⁷ in the three splits. The CNN alone detects 44–58 absorbers that the matched filter misses; the reverse is 14–15. Against the N-sigma cut, p ≤ 1.2×10⁻⁹.
+- The matched filter's 1% threshold lies at 5.71–6.05σ, against about 4σ expected for Gaussian noise. Every validation spectrum above it (22–23 per split) has its deepest dip within 50 km/s of zero velocity. None lies at the band edges, so excluding edge channels changes nothing.
+- Renormalising each spectrum by its median absolute deviation makes both classical detectors much worse, so the released baselines are the stronger versions.
+
+**`vzero_checks.py`: what the zero-velocity dips are, and the comparison without them.**
+- The dips cluster by pointing. In four of the eight pointings involved, dip depth rises with continuum flux across that pointing's spectra (Spearman ρ = 0.43–0.71, p ≤ 0.03), as expected for uncatalogued Galactic absorption. In the other four it does not (|ρ| ≤ 0.16), as expected for imaging residuals. The CNN flags fewer than half of these spectra.
+- With channels below 20 km/s in absolute velocity excluded and every threshold reset, the matched filter's threshold falls to 3.75–3.85σ, and for lines injected more than 30 km/s from zero velocity it is at least as complete as the CNN:
+
+| Completeness (range over three splits) | Narrow, S/N 3 | Narrow, S/N 4 | Broad, S/N 2 |
+|---|---|---|---|
+| CNN | 0.49–0.51 | 0.80–0.84 | 0.84–0.87 |
+| Matched filter | **0.53–0.58** | **0.88–0.90** | **0.91–0.93** |
+
+Caveats on this comparison:
+- It uses injected lines only, because most catalogued absorbers lie inside the excluded window.
+- The CNN was not retrained on masked spectra.
+- Lines are injected after masking, so the wings of broad lines can fall on the zeroed channels. Narrow lines are unaffected.
+
+**What this means.** The CNN's advantage is its robustness to the zero-velocity dips in spectra catalogued as line-free, not greater sensitivity to weak lines. Some of those dips are real absorption that the matched filter detects correctly, so part of its lower recall reflects incomplete labels rather than a weaker detector.
+
+```bash
+python validity_checks.py            # -> validity_checks.json
+python vzero_checks.py --window 20   # -> vzero_checks.json
+```
 
 ## Scope
 
@@ -89,6 +119,8 @@ r2a_pipeline.py            Stage 2: training, evaluation, baselines, completenes
 r2a_runs/                  run records (JSON), model weights, Grad-CAM figure
 make_figures.py            the completeness figure, rebuilt from the run records
 figures/                   the completeness figure (PDF, PNG) and its plotted values (CSV)
+validity_checks.py         significance tests and threshold diagnostics (results: validity_checks.json)
+vzero_checks.py            the zero-velocity dips, and the comparison without them (results: vzero_checks.json)
 docs/REPORT.md             full report
 docs/DATA_PROVENANCE.md    data sources, counts, checksums
 docs/RELEASING.md          how versions are deposited on Zenodo
@@ -110,7 +142,7 @@ What is in `r2a_runs/`:
 - **Small artefact set.** Each test split has only 66–92 artefact candidates, so the artefact-rejection figures are noisy.
 - **Limited exploration.** One architecture, no hyperparameter search, three pointing splits.
 - **Unresolved narrow lines.** 5.5 km/s channels do not resolve the narrowest cold-gas lines.
-- **Faint absorption in negatives.** Some `n_comp == 0` sightlines may contain absorption too faint for GALHICAT to have fitted.
+- **Labels of the negatives.** Spectra catalogued as line-free (`n_comp == 0`) include dips near zero velocity: some are uncatalogued Galactic absorption, others imaging residuals (see [Validity checks](#validity-checks)). They set the classical detectors' thresholds, and some of the false alarms measured on these spectra are real absorption.
 - **Classifier granularity.** The classifier decides per spectrum. The rate per MHz is the per-spectrum rate divided by the 4.68 MHz bandwidth of a spectrum.
 - **Missing sightlines.** 326 GALHICAT sightlines (36 of them confirmed absorbers) are not served by the public API (see the provenance file).
 
@@ -127,7 +159,7 @@ What is in `r2a_runs/`:
 
 If you use this work, please cite the archived version on Zenodo:
 
-> Kondekar, R. (2026). *H-I-Auto-Hunt: an injection-trained 1D CNN for Galactic H I 21 cm absorption in MeerKAT MALS DR3* (Version 1.0.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24833622
+> Kondekar, R. (2026). *H-I-Auto-Hunt: an injection-trained 1D CNN for Galactic H I 21 cm absorption in MeerKAT MALS DR3* (Version 2.0.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25010021
 
 GitHub's "Cite this repository" button gives the same reference from [CITATION.cff](CITATION.cff). Later versions get their own DOIs, listed in the [changelog](CHANGELOG.md).
 
